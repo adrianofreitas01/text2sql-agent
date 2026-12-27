@@ -13,13 +13,12 @@ Um agente de IA explora o esquema, escreve o SQL, executa com segurança e expli
 
 ```mermaid
 flowchart LR
-    U[Pergunta em português] --> A[Agente]
-    A -->|tool use| M[Modelo de IA]
-    M -->|list_tables / describe_table / run_sql| A
-    A --> V[Validador de SQL]
-    V --> D[(SQLite somente leitura)]
-    D --> A
-    A --> R[Resposta + SQL usado]
+    A[Pergunta] --> B[Agente]
+    B <--> C[Modelo de IA]
+    B --> D[Validador de SQL]
+    D --> E[(Banco SQLite<br/>somente leitura)]
+    E --> B
+    B --> F[Resposta e SQL usado]
 ```
 
 1. O modelo recebe a pergunta e três ferramentas: `list_tables`, `describe_table` e `run_sql`.
